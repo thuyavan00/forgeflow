@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: forgeflow-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: forgeflow
+      POSTGRES_USER: forgeflow
+      POSTGRES_PASSWORD: forgeflow
+    volumes:
+      - forgeflow_pgdata:/var/lib/postgresql/data
+
+volumes:
+  forgeflow_pgdata:
