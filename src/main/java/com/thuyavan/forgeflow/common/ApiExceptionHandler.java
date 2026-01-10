@@ -1,6 +1,7 @@
 package com.thuyavan.forgeflow.common;
 
 import com.thuyavan.forgeflow.jobs.JobNotFoundException;
+import com.thuyavan.forgeflow.jobs.IllegalJobStateTransition;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -16,6 +17,10 @@ public class ApiExceptionHandler {
     @ExceptionHandler(JobNotFoundException.class)
     public ResponseEntity<?> notFound(JobNotFoundException ex) {
         return problem(HttpStatus.NOT_FOUND, "NOT_FOUND", ex.getMessage());
+    }
+    @ExceptionHandler(IllegalJobStateTransition.class)
+    public ResponseEntity<?> badState(IllegalJobStateTransition ex) {
+        return problem(HttpStatus.CONFLICT, "ILLEGAL_STATE", ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -12,6 +12,8 @@ import java.util.UUID;
 public class JobService {
 
     private final JobRepository repo;
+    private final JobAttemptRepository attempts;
+
 
     @Transactional
     public Job create(CreateJobRequest req) {
@@ -40,4 +42,19 @@ public class JobService {
     public Job get(UUID id) {
         return repo.findById(id).orElseThrow(() -> new JobNotFoundException(id));
     }
+
+    @Transactional
+    public Job cancel(UUID id) {
+        Job job = get(id);
+        JobTransitions.assertAllowed(job.getStatus(), JobStatus.CANCELLED);
+        job.setStatus(JobStatus.CANCELLED);
+        return repo.save(job);
+    }
+
+    @Transactional(readOnly = true)
+    public java.util.List<JobAttempt> getAttempts(UUID jobId) {
+        get(jobId);
+        return attempts.findByJobIdOrderByAttemptNoAsc(jobId);
+    }
+
 }

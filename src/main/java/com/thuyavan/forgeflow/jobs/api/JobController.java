@@ -25,4 +25,15 @@ public class JobController {
     public JobResponse get(@PathVariable UUID id) {
         return JobResponse.from(service.get(id));
     }
+
+    @PostMapping("/{id}/cancel")
+    public JobResponse cancel(@PathVariable UUID id) {
+        return JobResponse.from(service.cancel(id));
+    }
+    
+    @GetMapping("/{id}/attempts")
+    public java.util.List<JobAttemptResponse> attempts(@PathVariable UUID id) {
+        return service.getAttempts(id).stream().map(JobAttemptResponse::from).toList();
+    }
+
 }
